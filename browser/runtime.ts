@@ -6,6 +6,7 @@ import {structure,SourceLine} from '../lib/structure';
 import {normalize} from '../lib/normalize';
 import {check} from '../lib/verify';
 import {reportCsv} from '../lib/report-csv';
+import {tr,trField} from '../lib/ru';
 
 const base=new URL('.',document.baseURI).href;
 pdfjs.GlobalWorkerOptions.workerSrc=base+'ocr/pdf.worker.min.mjs';
@@ -193,14 +194,14 @@ export async function exportReport(id:string,format:string){
       pdf.text(text,17,y);y+=size*.46;
     }
   };
-  write('DocuCheck | Verification report',19);write(report.id+' · '+report.date.slice(0,10));write(report.supplier+' '+report.supplierBin);write(report.status+' · '+report.passed+' checks passed');
-  if(report.demo)write('Fictional demo data');
-  for(const doc of report.documents)write(doc.type+' · '+doc.name);
+  write('DocuCheck | Отчёт о проверке',19);write(report.id+' · '+report.date.slice(0,10));write(report.supplier+' '+report.supplierBin);write(tr(report.status)+' · успешных проверок: '+report.passed);
+  if(report.demo)write('Вымышленные демо-данные');
+  for(const doc of report.documents)write(tr(doc.type)+' · '+doc.name);
   for(const issue of report.issues){
-    y+=4;write(issue.severity+' | '+issue.type+(issue.dismissed?' (false positive)':''),12);
-    write(report.documents.find(d=>d.id===issue.doc)?.name||'');write(issue.explanation);
-    write('Expected: '+issue.expected+' · Actual: '+issue.actual+' · Difference: '+issue.difference);write(issue.action);
+    y+=4;write(tr(issue.severity)+' | '+tr(issue.type)+(issue.dismissed?' (ложное срабатывание)':''),12);
+    write(report.documents.find(d=>d.id===issue.doc)?.name||'');write(tr(issue.explanation));
+    write('Ожидалось: '+tr(issue.expected)+' · Фактически: '+tr(issue.actual)+' · Разница: '+issue.difference);write(tr(issue.action));
   }
-  if(report.audit.length){y+=5;write('Manual review decisions',13);for(const row of report.audit)write(row.at+' | '+row.field+' | '+row.before+' → '+row.after);}
+  if(report.audit.length){y+=5;write('Ручные решения',13);for(const row of report.audit)write(row.at+' | '+trField(row.field)+' | '+row.before+' → '+row.after);}
   download(pdf.output('blob'),id+'.pdf');
 }

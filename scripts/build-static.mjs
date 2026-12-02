@@ -37,12 +37,12 @@ for(const fixture of fixtures)await writeFile(join(dist,'samples',fixture.name),
 await rm(tmp,{recursive:true,force:true});
 
 await writeFile(join(dist,'index.html'),`<!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DocuCheck — Document verification</title>
-<meta name="description" content="Cross-check business documents before approving payments.">
+<title>DocuCheck — проверка документов</title>
+<meta name="description" content="Сверяйте деловые документы перед оплатой.">
 <link rel="stylesheet" href="./app.css">
 </head>
 <body>
