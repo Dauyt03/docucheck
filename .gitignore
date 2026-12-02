@@ -1,0 +1,9 @@
+node_modules/
+.next/
+dist/
+.static-tmp/
+.openai/
+data/*
+!data/tess/
+next-env.d.ts
+*.tsbuildinfo

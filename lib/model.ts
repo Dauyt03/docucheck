@@ -1,0 +1,14 @@
+export const types = ['Invoice','Purchase Order','Delivery Note','Acceptance Certificate','Contract'] as const;
+export type DocType = typeof types[number];
+export const labels = {number:'Document number',date:'Document date',due:'Due date',delivery:'Delivery date',supplier:'Supplier name',bin:'Supplier BIN / IIN',buyer:'Buyer name',buyerBin:'Buyer BIN / IIN',address:'Supplier address',reference:'Purchase order reference',currency:'Currency',subtotal:'Subtotal',vat:'VAT amount',total:'Total amount'};
+export const itemLabels = {name:'Product name',sku:'SKU',quantity:'Quantity',unit:'Unit',price:'Unit price',rate:'VAT rate',total:'Line total'};
+export type Field = {value:string; original:string; confidence:number; source:string; status:'Extracted'|'Needs Review'|'Confirmed'; box?:{left:number;top:number;width:number;height:number}};
+export type RecordOf<T> = { [K in keyof T]: Field };
+export type Audit = {at:string; field:string; before:string; after:string};
+export type Doc = {id:string; name:string; type:DocType; supplierId:string; description:string; uploaded:string; mime:string; status:Status; fields:RecordOf<typeof labels>; items:RecordOf<typeof itemLabels>[]; text:string; audit:Audit[]; demo?:boolean; hasPreview?:boolean; error?:string};
+export type Status = 'Verified'|'Needs Review'|'Discrepancy Found'|'Processing';
+export type Supplier = {id:string; name:string; bin:string; contact:string; address:string; demo?:boolean};
+export type Issue = {id:string; type:string; severity:'Critical'|'Warning'|'Information'; doc:string; expected:string; actual:string; difference:string; explanation:string; action:string; dismissed?:boolean};
+export type Mapping = Record<string,number>;
+export type Report = {id:string; date:string; documents:{id:string;name:string;type:DocType}[]; supplier:string; supplierBin:string; status:Status; passed:number; successful?:{doc:string;type:string;expected:string;actual:string}[]; issues:Issue[]; audit:Audit[]; mappings:Mapping; demo?:boolean};
+export const demoSupplier:Supplier = {id:'alatau', name:'Alatau Supply LLP', bin:'230740012345', contact:'orders@alatau.example', address:'24 Abay Avenue, Almaty, Kazakhstan',demo:true};

@@ -1,0 +1,37 @@
+{
+  "name": "docucheck",
+  "version": "1.0.0",
+  "description": "Business document verification workspace",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "test:acceptance": "node scripts/acceptance.mjs",
+    "build:static": "node scripts/build-static.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "decimal.js": "^10.6.0",
+    "lucide-react": "^1.86.0",
+    "next": "^16.4.6",
+    "pdfkit": "^0.21.0",
+    "playwright": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jspdf": "^4.2.1",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
+  }
+}
